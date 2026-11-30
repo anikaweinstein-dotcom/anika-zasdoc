@@ -22,6 +22,13 @@
   if (c.acento) r.setProperty("--acento", c.acento);
   if (c.tinta) r.setProperty("--tinta", c.tinta);
   if (c.fondo) r.setProperty("--fondo", c.fondo);
+  if (d.fuenteTitulos) {
+    var lt = document.createElement("link");
+    lt.rel = "stylesheet";
+    lt.href = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(d.fuenteTitulos) + ":ital,wght@0,500;0,700;1,500&display=swap";
+    document.head.appendChild(lt);
+    r.setProperty("--fuente-titulos", "'" + d.fuenteTitulos + "', Georgia, serif");
+  }
   if (d.fuente) {
     var l = document.createElement("link");
     l.rel = "stylesheet";
@@ -41,6 +48,41 @@
   $("logros").innerHTML = hide("sec-logros", d.logros).map(function (x) {
     return '<div class="stat"><div class="num">' + esc(x.numero) + '</div><div class="lbl">' + esc(x.texto) + "</div></div>";
   }).join("");
+
+  // Resultados en redes
+  var red = d.redes || {};
+  var num = function (n) { return typeof n === "number" ? n.toLocaleString("es-PE") : ""; };
+  hide("sec-redes", red.publicaciones);
+  $("redes-nota").textContent = red.nota || "";
+  if (!red.nota) $("redes-nota").style.display = "none";
+  $("redes-totales").innerHTML = (red.totales || []).map(function (x) {
+    return '<div class="stat"><div class="num">' + esc(x.numero) + '</div><div class="lbl">' + esc(x.texto) + "</div></div>";
+  }).join("");
+  var metrica = function (n, txt) { return typeof n === "number" ? '<span class="m"><b>' + num(n) + "</b> " + txt + "</span>" : ""; };
+  var pintar = function (orden) {
+    var ps = (red.publicaciones || []).slice().sort(function (a, b) {
+      if (orden === "fecha") return String(b.fecha).localeCompare(String(a.fecha));
+      return ((b[orden] || 0) - (a[orden] || 0)) || String(b.fecha).localeCompare(String(a.fecha));
+    });
+    $("publicaciones").innerHTML = ps.map(function (p) {
+      var link = p.link && /^https?:\/\//.test(p.link)
+        ? '<a class="p-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">Ver →</a>' : "";
+      return '<article class="post' + (p.destacado ? " top" : "") + '">' +
+        '<div class="p-meta">' + fecha(p.fecha) + " · " + esc(p.tipo || "") + (p.cuentas ? " · " + esc(p.cuentas) : "") + "</div>" +
+        '<div class="p-title">' + esc(p.titulo) + "</div>" +
+        (p.detalle ? '<p class="p-text">' + esc(p.detalle) + "</p>" : "") +
+        '<div class="p-nums">' + metrica(p.vistas, "vistas") + metrica(p.meGusta, "me gusta") +
+        metrica(p.comentarios, "comentarios") + metrica(p.compartidos, "compartidos") + "</div>" + link + "</article>";
+    }).join("");
+  };
+  pintar("vistas");
+  Array.prototype.forEach.call(document.querySelectorAll("#redes-orden button"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("#redes-orden button"), function (o) { o.classList.remove("activo"); });
+      b.classList.add("activo");
+      pintar(b.getAttribute("data-orden"));
+    });
+  });
 
   var ESTADOS = { hecho: "Logrado", curso: "En curso", pendiente: "Por empezar" };
   $("objetivos").innerHTML = hide("sec-objetivos", d.objetivos).map(function (x) {

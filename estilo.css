@@ -7,6 +7,7 @@
   --suave: #6b6f76;
   --linea: #e4e2dc;
   --fuente: system-ui, sans-serif;
+  --fuente-titulos: var(--fuente);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -36,6 +37,7 @@ body {
 }
 .hero h1 {
   margin: 0;
+  font-family: var(--fuente-titulos);
   font-size: clamp(32px, 6vw, 52px);
   line-height: 1.05;
   font-weight: 800;
@@ -78,6 +80,32 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .stat .lbl { margin-top: 6px; font-size: 14px; color: var(--suave); }
+
+/* Resultados en redes */
+.nota { margin: 0 0 14px; font-size: 15px; color: #3a3d42; max-width: 62ch; }
+.orden { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 12px; }
+.orden button {
+  font: inherit; font-size: 13px; font-weight: 700;
+  padding: 6px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--linea); background: var(--tarjeta); color: var(--suave);
+}
+.orden button.activo { background: var(--marca); border-color: var(--marca); color: #fff; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.post {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex; flex-direction: column;
+}
+.post.top { border: 2px solid var(--marca); }
+.p-meta { font-size: 12px; font-weight: 700; color: var(--suave); }
+.p-title { font-size: 16px; font-weight: 700; margin: 4px 0 6px; line-height: 1.3; }
+.p-text { margin: 0 0 8px; font-size: 14px; color: var(--suave); }
+.p-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--suave); margin-top: auto; padding-top: 6px; }
+.p-nums b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.p-link { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--marca); text-decoration: none; }
+.p-link:hover { text-decoration: underline; }
 
 /* Objetivos */
 .goals { display: grid; gap: 12px; }
