@@ -51,7 +51,7 @@
 
   // Resultados en redes
   var red = d.redes || {};
-  var num = function (n) { return typeof n === "number" ? n.toLocaleString("es-PE") : ""; };
+  var num = function (n) { return typeof n === "number" ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : ""; };
   hide("sec-redes", red.publicaciones);
   $("redes-nota").textContent = red.nota || "";
   if (!red.nota) $("redes-nota").style.display = "none";
